@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Ultra Converter Show</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+
+    font-family: 'Orbitron', sans-serif;
+    background: black;
+}
+
+/* =========================
+   背景：爆発エネルギー
+========================= */
+.bg {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 30%, #ff003c55, transparent 40%),
+        radial-gradient(circle at 80% 60%, #00f7ff55, transparent 40%),
+        radial-gradient(circle at center, #ffffff10, transparent 60%);
+    animation: pulse 3s infinite alternate;
+}
+
+@keyframes pulse {
+    from { filter: blur(0px) brightness(1); }
+    to { filter: blur(2px) brightness(1.5); }
+}
+
+/* =========================
+   スキャンライン＋ノイズ
+========================= */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.05),
+        rgba(255,255,255,0.05) 1px,
+        transparent 2px,
+        transparent 6px
+    );
+    pointer-events: none;
+    animation: scan 6s linear infinite;
+}
+
+@keyframes scan {
+    from { transform: translateY(0); }
+    to { transform: translateY(30px); }
+}
+
+/* =========================
+   メインステージ
+========================= */
+.stage {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =========================
+   フォーム本体（しれっと主役）
+========================= */
+.box {
+    z-index: 10;
+    width: 360px;
+    padding: 30px;
+
+    background: rgba(0,0,0,0.6);
+    border: 2px solid #00f7ff;
+
+    box-shadow:
+        0 0 30px #00f7ff,
+        0 0 60px #ff003c;
+
+    text-align: center;
+    backdrop-filter: blur(10px);
+
+    animation: pop 1.5s ease-out;
+}
+
+@keyframes pop {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+    font-size: 18px;
+    letter-spacing: 4px;
+    color: #00f7ff;
+    margin-bottom: 15px;
+}
+
+/* input */
+input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    background: black;
+    border: 1px solid #333;
+    color: white;
+}
+
+/* ボタン（派手） */
+button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+
+    background: linear-gradient(90deg, #ff003c, #00f7ff);
+    border: none;
+
+    font-weight: bold;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 20px #ff003c;
+    transition: 0.2s;
+}
+
+button:active {
+    transform: scale(0.95);
+    box-shadow: 0 0 40px #00f7ff;
+}
+
+/* =========================
+   画面外演出（やりすぎ要素）
+========================= */
+
+/* 回転エネルギーリング */
+.ring {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    border: 2px dashed #00f7ff;
+
+    animation: spin 8s linear infinite;
+    opacity: 0.4;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* 赤リング */
+.ring.red {
+    border-color: #ff003c;
+    animation-duration: 5s;
+}
+
+/* “映画予告風フラッシュ” */
+.flash {
+    position: fixed;
+    inset: 0;
+    background: white;
+    opacity: 0;
+    animation: flash 6s infinite;
+    pointer-events: none;
+}
+
+@keyframes flash {
+    0%, 90%, 100% { opacity: 0; }
+    91% { opacity: 0.8; }
+    92% { opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="flash"></div>
+
+<div class="stage">
+
+    <div class="ring"></div>
+    <div class="ring red"></div>
+
+    <div class="box">
+        <h1>ULTIMATE MEDIA ENGINE</h1>
+
+        <form action="/" method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".m4a" required>
+            <button type="submit">START CONVERSION</button>
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
